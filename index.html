@@ -201,11 +201,14 @@ input[type=range]{width:100%;accent-color:var(--ame400);height:44px}
  radial-gradient(80% 90% at 10% 100%,rgba(59,130,246,.8),transparent 64%),
  linear-gradient(210deg,rgba(75,30,122,.94),rgba(13,44,142,.94))}
 .auth-split.signup .auth-story::after{transform:scaleX(-1)}
-.auth-form{background:linear-gradient(180deg,#fff,#f6f8ff);color:#0a1230;padding:24px;position:relative}
-.auth-split.swap .auth-form{animation:authSwap .48s var(--ease)}
-@keyframes authSwap{0%{opacity:.25;transform:translateX(26px)}100%{opacity:1;transform:none}}
-.auth-split.signup.swap .auth-form{animation-name:authSwapL}
-@keyframes authSwapL{0%{opacity:.25;transform:translateX(-26px)}100%{opacity:1;transform:none}}
+.auth-form{background:linear-gradient(180deg,#fff,#f6f8ff);color:#0a1230;padding:24px;position:relative;will-change:transform}
+.auth-story{will-change:transform}
+.auth-split.swapping .auth-story{z-index:3}
+.auth-split.swapping .auth-form{z-index:2}
+.auth-split.swap .auth-story::after{animation:authWaveMorph .7s cubic-bezier(.22,1.15,.36,1)}
+@keyframes authWaveMorph{0%{transform:scale(1)}35%{transform:scale(1.55,1.12) skewY(4deg)}65%{transform:scale(.82,.96) skewY(-3deg)}100%{transform:scale(1)}}
+.auth-split.swap .auth-story>div{animation:authStoryIn .7s cubic-bezier(.22,1.15,.36,1)}
+@keyframes authStoryIn{0%{opacity:.35;transform:translateY(10px) scale(.96)}100%{opacity:1;transform:none}}
 .auth-form .field input{background:#f2f5ff;border-color:#dbe4fb;color:#0a1230}
 .auth-form .field label{color:#5a6a94}
 .g-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:11px;min-height:54px;border-radius:999px;border:1.5px solid #dbe4fb;background:#fff;color:#0a1230;font-weight:800;transition:.3s}
@@ -213,7 +216,7 @@ input[type=range]{width:100%;accent-color:var(--ame400);height:44px}
 #authSeg button{color:#5a6a94}#authSeg button.on{color:#fff}
 .or{display:flex;align-items:center;gap:12px;color:#8a97bb;font-size:12px;font-weight:700;margin:16px 0}
 .or::before,.or::after{content:"";flex:1;height:1px;background:#e2e9fa}
-@media(min-width:700px) and (hover:hover) and (pointer:fine){.auth-split{grid-template-columns:1fr 1.25fr}.auth-story{display:grid;place-items:center;padding:34px 54px 34px 30px}
+@media(min-width:700px) and (hover:hover) and (pointer:fine){.auth-split{grid-template-columns:1fr 1fr}.auth-story{display:grid;place-items:center;padding:34px 54px 34px 30px;transition:padding .7s cubic-bezier(.22,1.15,.36,1),background .7s var(--ease)}
 .auth-story::after{left:auto;right:-52px;top:-12%;bottom:-12%;width:84px;height:auto;border-radius:100% 0 0 100%/50% 0 0 50%}
 .auth-split.signup .auth-story{order:2;padding:34px 30px 34px 54px}.auth-split.signup .auth-form{order:1}
 .auth-split.signup .auth-story::after{right:auto;left:-52px;border-radius:0 100% 100% 0/0 50% 50% 0;transform:none}}
@@ -252,6 +255,11 @@ footer{padding:36px 4px 10px;color:var(--dim);font-size:13px;line-height:1.7;bor
  .auth-split{grid-template-columns:1fr}
  .auth-story{order:1;padding:26px 20px 50px}
  .auth-form{order:2;padding:22px 20px 24px}
+ .auth-split.signup .auth-form{order:1}
+ .auth-split.signup .auth-story{order:2;padding:50px 20px 26px}
+ .auth-split.signup .auth-story::after{top:-46px;bottom:auto;transform:scaleY(-1)}
+ .auth-split.signup.swap .auth-story::after{animation-name:authWaveMorphFlip}
+ @keyframes authWaveMorphFlip{0%{transform:scaleY(-1) scale(1)}35%{transform:scaleY(-1) scale(1.55,1.12) skewY(4deg)}65%{transform:scaleY(-1) scale(.82,.96) skewY(-3deg)}100%{transform:scaleY(-1) scale(1)}}
 }
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important;scroll-behavior:auto!important}
@@ -906,9 +914,27 @@ const level=()=>Math.min(20,1+Math.floor(state.volume/10000));
 /* auth */
 $("#authOpen").onclick=()=>{$("#authOverlay").classList.add("on");
  requestAnimationFrame(()=>segMoveAuth(document.querySelector("#authSeg button.on")));};
-const segMoveAuth=segInit("#authSeg",b=>{state.authMode=b.dataset.auth;
- const split=document.querySelector(".auth-split"),signup=state.authMode==="signup";
- split.classList.toggle("signup",signup);split.classList.remove("swap");void split.offsetWidth;split.classList.add("swap");
+const segMoveAuth=segInit("#authSeg",b=>{const next=b.dataset.auth;
+ if(next===state.authMode)return;
+ const split=document.querySelector(".auth-split"),story=split.querySelector(".auth-story"),form=split.querySelector(".auth-form");
+ const before=[story.getBoundingClientRect(),form.getBoundingClientRect()];
+ state.authMode=next;const signup=next==="signup";
+ split.classList.toggle("signup",signup);
+ /* FLIP: panels slide to each other's place, liquid spring, no jump */
+ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ [story,form].forEach((el,i)=>{el.getAnimations().forEach(a=>a.cancel());
+  if(reduce)return;
+  const now=el.getBoundingClientRect(),dx=before[i].left-now.left,dy=before[i].top-now.top;
+  if(!dx&&!dy)return;
+  split.classList.add("swapping");
+  const ox=dx?Math.sign(dx)*-14:0,oy=dy?Math.sign(dy)*-10:0;
+  const anim=el.animate([{transform:`translate(${dx}px,${dy}px)`,offset:0},
+   {transform:`translate(${ox}px,${oy}px)`,offset:.74},
+   {transform:"translate(0,0)",offset:1}],
+   {duration:700,easing:"cubic-bezier(.65,0,.35,1)"});
+  anim.onfinish=anim.oncancel=()=>split.classList.remove("swapping");});
+ split.classList.remove("swap");void split.offsetWidth;split.classList.add("swap");
+ setTimeout(()=>split.classList.remove("swap"),720);
  $("#googleLabel").textContent=signup?"Sign up with Google":"Continue with Google";
  $("#authAction").textContent=state.demoCode?"Verify code":signup?"Send sign up code":"Send demo code";});
 $("#googleBtn").onclick=()=>toast("Demo: real product opens official Google sign-in. No Gmail password here.");
