@@ -1,0 +1,102 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Xubeon Testnet</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Manrope:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}body{background:#000;color:#fff;font:15px/1.5 Manrope,sans-serif}
+h1,h2,h3,.f{font-family:Unbounded,sans-serif}[hidden]{display:none!important}
+button,input,select{font:inherit;color:#fff;background:#111;border:1px solid #333;border-radius:8px;padding:10px 14px}
+button{cursor:pointer;font-weight:700}.w{background:#fff;color:#000;border-color:#fff}
+header,nav{display:flex;gap:8px;align-items:center;padding:12px 16px;border-bottom:1px solid #222;overflow-x:auto}
+header b{margin-right:auto;font-size:18px}nav button{border:0;background:none;color:#888}nav button.on{color:#fff;border-bottom:2px solid #fff;border-radius:0}
+#intro{position:fixed;inset:0;background:#000;z-index:9;display:grid;place-content:center;text-align:center;transition:opacity .6s}
+#intro svg{width:200px;margin:auto}.d{stroke-dasharray:300;stroke-dashoffset:300;animation:draw 1.8s forwards}
+#intro h1{font-size:40px;letter-spacing:6px;opacity:0;animation:up .8s 1.5s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes up{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+#home{min-height:90vh;padding:64px 20px;text-align:center;background:linear-gradient(#111 1px,#0000 1px) 0 0/40px 40px,linear-gradient(90deg,#111 1px,#000 1px) 0 0/40px 40px}
+#home h1{font-size:clamp(34px,8vw,72px);line-height:1.15;margin-bottom:20px}#home p{color:#999;margin-bottom:24px}
+main{padding:12px;max-width:1100px;margin:auto}
+.box{background:#0a0a0a;border:1px solid #222;border-radius:12px;padding:14px;margin-bottom:12px;overflow-x:auto}
+.row{display:flex;gap:8px;margin:8px 0}.row>*{flex:1;min-width:0}
+.trade{display:grid;gap:12px}@media(min-width:800px){.trade{grid-template-columns:2fr 1fr}}
+iframe{width:100%;height:440px;border:0}table{width:100%;white-space:nowrap;border-collapse:collapse}td,th{padding:8px;text-align:left;border-bottom:1px solid #222}
+.g{color:#2ecc71}.r{color:#ff5263}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.grid div{border:1px solid #222;border-radius:10px;padding:12px;color:#888}.grid b{display:block;color:#fff;font-size:19px}
+dialog{background:#0a0a0a;color:#fff;border:1px solid #333;border-radius:14px;padding:20px;width:min(360px,92vw);margin:auto}dialog>*{width:100%;margin-bottom:8px}dialog::backdrop{background:#000c}
+#bg{position:fixed;inset:0;z-index:-1}header{position:sticky;top:0;background:#000c;backdrop-filter:blur(10px);z-index:5}
+#home{background:none;padding:40px 16px}.orb{width:min(260px,70vw);display:block;margin:0 auto 24px;animation:fl 6s ease-in-out infinite}.orb ellipse{stroke-dasharray:14 8;animation:run 3s linear infinite}
+@keyframes fl{50%{transform:translateY(-14px) rotate(5deg)}}@keyframes run{to{stroke-dashoffset:-44}}
+.tape{overflow:hidden;white-space:pre;border-block:1px solid #222;margin:40px -16px;padding:12px}.tape div{display:inline-block;animation:mq 18s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
+.wrap{max-width:900px;margin:auto}.wrap h2{margin:48px 0 16px}.card{border:1px solid #262626;border-radius:16px;padding:20px;background:#0a0a0ad9;text-align:left;transition:.3s}.card:hover{border-color:#fff;transform:translateY(-6px)}#home .card p{margin:6px 0 0}
+.rv{opacity:0;transform:translateY(40px);transition:.8s}.rv.in{opacity:1;transform:none}
+button{transition:.2s}button:active{transform:scale(.95)}.w:hover{box-shadow:0 0 24px #fff8}
+[data-t]{animation:up .5s}details{border-bottom:1px solid #222;padding:14px;text-align:left}
+.toast{position:fixed;left:16px;right:16px;bottom:20px;max-width:380px;margin:auto;background:#fff;color:#000;padding:14px;border-radius:12px;z-index:20;animation:up .3s;font-weight:700}
+#book{font-variant-numeric:tabular-nums}#book div{display:flex;justify-content:space-between;padding:2px 8px}
+@media(prefers-reduced-motion:reduce){.orb,.orb ellipse,.tape div{animation:none}}
+</style></head><body><canvas id="bg"></canvas>
+<div id="intro"><svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-linecap="round"><path class="d" stroke-width="10" d="M28 28L72 72M72 28L58 42M42 58L28 72"/><ellipse class="d" stroke-width="2" cx="50" cy="50" rx="43" ry="15" transform="rotate(-20 50 50)"/></svg><h1>XUBEON</h1></div>
+<header><b class="f"><img src="xubeon-logo.svg" width="28" alt="" style="vertical-align:middle"> Xubeon</b><small>Testnet demo</small><button id="authBtn" class="w" onclick="S.user?logout():auth('Log in')">Log in</button></header>
+<section id="home"><svg class="orb" viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-linecap="round"><path stroke-width="9" d="M28 28L72 72M72 28L58 42M42 58L28 72"/><ellipse stroke-width="1.5" cx="50" cy="50" rx="46" ry="16" transform="rotate(-20 50 50)"/></svg>
+<h1>Trade the next eon.</h1><p>Live market prices. Test funds only. No real money.</p><button class="w" onclick="auth('Create account')">Create account</button> <button onclick="auth('Log in')">Log in</button>
+<div class="tape"><div id="tape">Connecting to markets</div></div><div class="wrap">
+<div class="grid rv"><div>Live markets<b>4</b></div><div>Max leverage<b>100x</b></div><div>Faucet<b>10,000 USDC</b></div></div>
+<h2 class="rv">Built to trade</h2><div class="grid"><div class="card rv"><h3>Live charts</h3><p>TradingView candles with a live order book.</p></div><div class="card rv"><h3>Cross and isolated</h3><p>Market and limit orders with leverage.</p></div><div class="card rv"><h3>Test faucet</h3><p>Claim test USDC and practise freely.</p></div></div>
+<h2 class="rv">How it works</h2><div class="grid"><div class="card rv"><h3>1. Join</h3><p>Create an account or connect a wallet.</p></div><div class="card rv"><h3>2. Fund</h3><p>Use your test balance or the faucet.</p></div><div class="card rv"><h3>3. Trade</h3><p>Open long or short at live prices.</p></div></div>
+<h2 class="rv">Questions</h2><details class="rv"><summary>Is this real money?</summary>No. Every balance is a test balance.</details><details class="rv"><summary>Do you need my seed phrase?</summary>Never. Do not share it with any site.</details>
+<p style="margin-top:40px">Xubeon testnet demo</p></div></section>
+<div id="app" hidden><nav></nav><main>
+<section data-t="Trade"><div class="row"><select id="pair" onchange="chart()"><option>BTCUSDT</option><option>ETHUSDT</option><option>SOLUSDT</option><option>BNBUSDT</option></select><h2 id="price">Connecting</h2></div>
+<div class="trade"><div class="box"><iframe id="tv" title="TradingView chart"></iframe></div>
+<div><div class="box"><h3>Order book</h3><div id="book">Loading</div></div><div class="box"><div class="row"><select id="mode"><option>Cross</option><option>Isolated</option></select><select id="type" onchange="lim.hidden=this.value!='Limit'"><option>Market</option><option>Limit</option></select></div>
+<div class="row"><button onclick="lev.value=5;lev.oninput()">5x</button><button onclick="lev.value=10;lev.oninput()">10x</button><button onclick="lev.value=25;lev.oninput()">25x</button><button onclick="lev.value=50;lev.oninput()">50x</button><button onclick="lev.value=100;lev.oninput()">100x</button></div><p>Leverage <b id="lv">10x</b></p><input id="lev" type="range" min="1" max="100" value="10" style="width:100%" oninput="lv.textContent=this.value+'x'">
+<div class="row"><input id="lim" type="number" placeholder="Limit price" hidden></div><div class="row"><input id="amt" type="number" placeholder="Margin (USDC)"></div>
+<p>Available: <b class="bal"></b> USDC</p><div class="row"><button class="w" onclick="order(1)">Buy / Long</button><button onclick="order(-1)">Sell / Short</button></div></div></div></div>
+<div class="box"><h3>Positions</h3><table id="pos"></table></div><div class="box"><h3>Open orders</h3><table id="ord"></table></div></section>
+<section data-t="Portfolio"><div class="grid stats"></div><div class="box"><h3>History</h3><table id="hist"></table></div></section>
+<section data-t="Faucet"><div class="box"><h3>Faucet</h3><p>Claim 10,000 test USDC every 24 hours.</p><button class="w" onclick="claim()">Claim</button></div></section>
+<section data-t="Referral"><div class="box"><h3>Referral</h3><p id="ref"></p><button onclick="navigator.clipboard.writeText(ref.textContent)">Copy link</button><p>Referred users: 0. Volume: 0. Commission: 0 USDC.</p></div></section>
+<section data-t="Profile"><div class="box"><h3>Profile</h3><p id="who"></p></div><div class="grid stats"></div></section>
+</main></div>
+<dialog id="dlg"><h3 id="title"></h3><button onclick="alert('Google sign-in needs a Google client ID. Use email or wallet in this demo.')">Continue with Google</button><input id="mail" type="email" placeholder="Email"><input id="pw" type="password" placeholder="New Xubeon password (not your Gmail password)"><button class="w" onclick="send()">Send code</button><input id="code" placeholder="6-digit code" hidden><button id="ok" onclick="verify()" hidden>Confirm</button><button onclick="wallet('evm')">MetaMask / EVM wallet</button><button onclick="wallet('sol')">Phantom (Solana)</button><button onclick="dlg.close()">Close</button></dialog>
+<script>
+const $=s=>document.querySelector(s),all=s=>document.querySelectorAll(s),f=n=>n.toLocaleString('en-US',{maximumFractionDigits:2});
+let S={bal:10000,pos:[],ord:[],hist:[],claim:0,vol:0},P={},otp;
+try{Object.assign(S,JSON.parse(localStorage.xubeon||'{}'))}catch(e){}
+const save=()=>{try{localStorage.xubeon=JSON.stringify(S)}catch(e){}};
+setTimeout(()=>{intro.style.opacity=0;setTimeout(()=>intro.hidden=true,600)},3200);intro.onclick=()=>intro.hidden=true;
+function auth(t){title.textContent=t;dlg.showModal()}
+function send(){if(!mail.checkValidity()||!mail.value||pw.value.length<6)return alert('Enter an email and a password of 6+ characters');otp=String(Math.floor(100000+Math.random()*900000));alert('Demo mode, no email is sent. Your code: '+otp);code.hidden=ok.hidden=false}
+function verify(){code.value===otp?login(mail.value):alert('Wrong code')}
+async function wallet(k){try{let a;if(k=='evm'){if(!window.ethereum)return alert('Open this site inside your wallet app browser');a=(await ethereum.request({method:'eth_requestAccounts'}))[0];await ethereum.request({method:'wallet_switchEthereumChain',params:[{chainId:'0xaa36a7'}]})}else{if(!window.solana)return alert('Open this site inside the Phantom browser');a=(await solana.connect()).publicKey.toString()}login(a.slice(0,6)+'...'+a.slice(-4))}catch(e){alert('Wallet connection cancelled or failed')}}
+function login(u){S.user=u;pw.value='';dlg.close();save();show()}
+function logout(){delete S.user;save();show()}
+function show(){home.hidden=!!S.user;app.hidden=!S.user;authBtn.textContent=S.user?'Log out':'Log in';if(S.user){who.textContent=S.user;ref.textContent=location.origin+location.pathname+'?ref=xubeon';tab('Trade');chart();draw()}}
+function tab(t){all('[data-t]').forEach(s=>s.hidden=s.dataset.t!=t);all('nav button').forEach(b=>b.className=b.textContent==t?'on':'')}
+['Trade','Portfolio','Faucet','Referral','Profile'].forEach(t=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>tab(t);$('nav').append(b)});
+function chart(){tv.src='https://s.tradingview.com/widgetembed/?symbol=BINANCE:'+pair.value+'&interval=15&theme=dark&style=1';tick();book()}
+function order(side){const s=pair.value,m=+amt.value,l=+lev.value,lm=type.value=='Limit',px=lm?+lim.value:P[s];if(!P[s])return alert('Waiting for live price');if(!(m>0)||m>S.bal||!(px>0))return alert('Check margin and price');S.bal-=m;const o={s,side,m,l,px,mode:mode.value};lm?S.ord.push(o):open(o,px);amt.value='';save();draw()}
+function open(o,px){S.pos.push({...o,px,q:o.m*o.l/px});S.vol+=o.m*o.l}
+const pnl=p=>((P[p.s]||p.px)-p.px)*p.q*p.side;
+function close(i,liq){const p=S.pos.splice(i,1)[0],v=liq&&p.mode=='Isolated'?-p.m:pnl(p);S.bal=Math.max(0,S.bal+p.m+v);S.hist.unshift({s:p.s,side:p.side,v,t:Date.now()});save();draw()}
+function cancel(i){S.bal+=S.ord.splice(i,1)[0].m;save();draw()}
+function claim(){if(Date.now()-S.claim<864e5)return alert('Already claimed. Try again after 24 hours.');S.claim=Date.now();S.bal+=10000;save();draw()}
+const col=v=>`<span class="${v<0?'r':'g'}">${v<0?'':'+'}${f(v)}</span>`,dir=x=>x.side>0?'Long':'Short';
+function draw(){all('.bal').forEach(e=>e.textContent=f(S.bal));
+pos.innerHTML='<tr><th>Pair<th>Side<th>Entry<th>Liq. price<th>PnL<th>'+S.pos.map((p,i)=>{const c=p.mode=='Cross'?p.m+S.bal:p.m;return`<tr><td>${p.s} ${p.l}x ${p.mode}<td>${dir(p)}<td>${f(p.px)}<td>${f(Math.max(0,p.px-p.side*c/p.q))}<td>${col(pnl(p))}<td><button onclick="close(${i})">Close</button>`}).join('');
+ord.innerHTML=S.ord.map((o,i)=>`<tr><td>${o.s}<td>${dir(o)} ${o.l}x<td>@ ${f(o.px)}<td><button onclick="cancel(${i})">Cancel</button>`).join('')||'<tr><td>No open orders';
+hist.innerHTML=S.hist.map(h=>`<tr><td>${h.s}<td>${dir(h)}<td>${col(h.v)}`).join('')||'<tr><td>No closed trades yet';
+const day=S.hist.filter(h=>Date.now()-h.t<864e5).reduce((a,h)=>a+h.v,0),win=S.hist.filter(h=>h.v>0).reduce((a,h)=>a+h.v,0),loss=S.hist.filter(h=>h.v<0).reduce((a,h)=>a+h.v,0);
+const st=[['USDC balance',f(S.bal)],['Total volume',f(S.vol)],['24h realized PnL',col(day)],['Total profit',col(win)],['Total loss',col(loss)],['Referral commission','0']].map(x=>`<div>${x[0]}<b>${x[1]}</b></div>`).join('');all('.stats').forEach(e=>e.innerHTML=st)}
+function tick(){const p=P[pair.value];price.textContent=p?f(p):'Connecting'}
+function live(){const w=new WebSocket('wss://data-stream.binance.vision/stream?streams='+['btc','eth','sol','bnb'].map(c=>c+'usdt@miniTicker').join('/'));
+w.onmessage=e=>{const d=JSON.parse(e.data).data;P[d.s]=+d.c;tick();
+for(let i=S.ord.length-1;i>=0;i--){const o=S.ord[i];if(o.s==d.s&&(P[d.s]-o.px)*o.side<=0){S.ord.splice(i,1);open(o,o.px);save()}}
+for(let i=S.pos.length-1;i>=0;i--){const p=S.pos[i];if(p.s==d.s&&pnl(p)<=-(p.mode=='Cross'?p.m+S.bal:p.m))close(i,1)}};
+w.onclose=()=>setTimeout(live,3000);}
+window.alert=m=>{const t=document.createElement('div');t.className='toast';t.textContent=m;(dlg.open?dlg:document.body).append(t);setTimeout(()=>t.remove(),m.includes('code')?12000:3500)};
+let bws;function book(){if(bws){bws.onclose=null;bws.close()}$('#book').textContent='Loading';bws=new WebSocket('wss://data-stream.binance.vision/ws/'+pair.value.toLowerCase()+'@depth10@1000ms');
+bws.onmessage=e=>{const d=JSON.parse(e.data),row=c=>([p,q])=>`<div class="${c}" style="background:linear-gradient(to left,${c=='g'?'#2ecc7122':'#ff526322'} ${Math.min(100,p*q/1000)}%,#0000 0)"><span>${f(+p)}</span><span>${(+q).toFixed(4)}</span></div>`;$('#book').innerHTML=d.asks.slice(0,7).reverse().map(row('r')).join('')+'<hr>'+d.bids.slice(0,7).map(row('g')).join('')};bws.onclose=()=>setTimeout(book,3000)}
+setInterval(()=>{const t=Object.entries(P).map(([k,v])=>k.replace('USDT','')+' '+f(v)).join('     /     ');if(t)tape.textContent=(t+'     /     ').repeat(4)},2000);
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')));all('.rv').forEach(e=>io.observe(e));
+const c=bg.getContext('2d'),dots=Array.from({length:70},()=>[Math.random(),Math.random(),Math.random()*.0006+.0001]);
+(function star(){bg.width=innerWidth;bg.height=innerHeight;c.fillStyle='#fff6';for(const d of dots){d[1]=(d[1]-d[2]+1)%1;c.fillRect(d[0]*bg.width,d[1]*bg.height,2,2)}if(!matchMedia('(prefers-reduced-motion:reduce)').matches)requestAnimationFrame(star)})();
+setInterval(()=>S.user&&draw(),1000);live();show();
+</script></body></html>
