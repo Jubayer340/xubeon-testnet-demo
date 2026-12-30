@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Xubeon Testnet Demo</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:Manrope,Arial;background:#0B0A2A;color:white}header{display:flex;justify-content:space-between;padding:16px 22px;position:sticky;top:0;background:rgba(11,10,42,.92)}main{max-width:1120px;margin:auto;padding:28px 20px}h1{font-size:clamp(34px,6vw,64px);line-height:1.05}.badge{background:#2FE6C8;color:#071018;border-radius:999px;padding:6px 12px;font-weight:800}button{background:#7C5CFF;color:white;border:0;border-radius:14px;padding:12px 18px;font-weight:800;cursor:pointer}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.card{background:#17134A;border:1px solid #352b7a;border-radius:22px;padding:20px}.gain{color:#35D07F}.loss{color:#FF5470}#intro{position:fixed;inset:0;background:#0B0A2A;display:grid;place-items:center;z-index:99;text-align:center}.x{font-size:110px;color:#2FE6C8;animation:pulse 1.6s infinite}@keyframes pulse{50%{transform:scale(1.08)}}@media(max-width:700px){.grid{grid-template-columns:1fr}}
+</style></head><body><div id=intro><div><div class=x>X</div><h1>Xubeon</h1><p>Tap anywhere to enter</p></div></div>
+<header><b>Xubeon</b><span class=badge>Testnet demo</span></header><main>
+<h1>Trade the next eon, risk free</h1><p>Demo testnet trading platform for clients. All funds are test funds with no real value.</p>
+<button>Log in</button> <button>Create account</button> <button>Connect wallet</button>
+<div class=grid><section class=card><h2>Overview</h2><p>Test USDC balance 10,000</p><p class=gain>24h PnL +248.60</p><p>Total volume 122,900,000</p></section>
+<section class=card><h2>Trade</h2><p>BTC ETH SOL BNB live chart demo</p><button>Buy</button> <button>Sell</button></section>
+<section class=card><h2>Faucet</h2><p>Claim 10,000 test USDC every 24 hours</p><button id=claim>Claim</button><p id=msg></p></section>
+<section class=card><h2>Referral</h2><p>Your link xubeon.demo/ref/jubayer</p><button>Copy link</button></section>
+<section class=card><h2>Wallet Safety</h2><p>Testnets only Sepolia Base Sepolia BNB Testnet Solana Devnet. Never seed phrase.</p></section>
+<section class=card><h2>Profile</h2><p>Jubayer Hossain, total profit, referral volume and commission.</p></section></div>
+</main><script>setTimeout(()=>intro.style.display='none',2500);intro.onclick=()=>intro.style.display='none';claim.onclick=()=>msg.textContent='10,000 test USDC claimed';</script></body></html>
