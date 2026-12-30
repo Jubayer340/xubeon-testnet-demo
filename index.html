@@ -184,9 +184,28 @@ input[type=range]{width:100%;accent-color:var(--ame400);height:44px}
 #toast{position:fixed;left:50%;bottom:104px;transform:translate(-50%,20px);z-index:180;background:#fff;color:#0a1230;font-weight:750;
  padding:13px 20px;border-radius:999px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.4s var(--ease);max-width:92vw;text-align:center;font-size:14px}
 #toast.on{opacity:1;transform:translate(-50%,0)}
-.auth-split{display:grid;border-radius:26px;overflow:hidden;border:1px solid var(--line)}
-.auth-story{background:linear-gradient(150deg,var(--sap700),var(--ame700));padding:26px;text-align:center;position:relative}
-.auth-form{background:#fff;color:#0a1230;padding:24px}
+.auth-split{display:grid;border-radius:26px;overflow:hidden;border:1px solid rgba(214,182,245,.45);background:#fff;box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.65)}
+.auth-story{isolation:isolate;overflow:hidden;background:
+ radial-gradient(75% 90% at 15% 0%,rgba(125,178,255,.75),transparent 62%),
+ radial-gradient(80% 90% at 90% 100%,rgba(165,109,226,.8),transparent 64%),
+ linear-gradient(150deg,rgba(13,44,142,.94),rgba(75,30,122,.94));
+ backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);
+ padding:30px 26px 52px;text-align:center;position:relative;transition:background .6s var(--ease)}
+.auth-story::before{content:"";position:absolute;z-index:-1;width:230px;height:230px;left:-70px;top:-90px;border-radius:50%;
+ background:radial-gradient(circle at 35% 35%,rgba(255,255,255,.75),rgba(125,178,255,.28) 45%,transparent 72%);filter:blur(6px);animation:authBlob 7s ease-in-out infinite}
+.auth-story::after{content:"";position:absolute;left:-12%;right:-12%;bottom:-46px;height:78px;background:#fff;
+ border-radius:50% 50% 0 0/100% 100% 0 0;box-shadow:0 -12px 30px rgba(255,255,255,.35);transition:transform .6s var(--ease)}
+@keyframes authBlob{50%{transform:translate(42px,26px) scale(1.12)}}
+.auth-split.signup .auth-story{background:
+ radial-gradient(75% 90% at 85% 0%,rgba(165,109,226,.85),transparent 62%),
+ radial-gradient(80% 90% at 10% 100%,rgba(59,130,246,.8),transparent 64%),
+ linear-gradient(210deg,rgba(75,30,122,.94),rgba(13,44,142,.94))}
+.auth-split.signup .auth-story::after{transform:scaleX(-1)}
+.auth-form{background:linear-gradient(180deg,#fff,#f6f8ff);color:#0a1230;padding:24px;position:relative}
+.auth-split.swap .auth-form{animation:authSwap .48s var(--ease)}
+@keyframes authSwap{0%{opacity:.25;transform:translateX(26px)}100%{opacity:1;transform:none}}
+.auth-split.signup.swap .auth-form{animation-name:authSwapL}
+@keyframes authSwapL{0%{opacity:.25;transform:translateX(-26px)}100%{opacity:1;transform:none}}
 .auth-form .field input{background:#f2f5ff;border-color:#dbe4fb;color:#0a1230}
 .auth-form .field label{color:#5a6a94}
 .g-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:11px;min-height:54px;border-radius:999px;border:1.5px solid #dbe4fb;background:#fff;color:#0a1230;font-weight:800;transition:.3s}
@@ -194,7 +213,10 @@ input[type=range]{width:100%;accent-color:var(--ame400);height:44px}
 #authSeg button{color:#5a6a94}#authSeg button.on{color:#fff}
 .or{display:flex;align-items:center;gap:12px;color:#8a97bb;font-size:12px;font-weight:700;margin:16px 0}
 .or::before,.or::after{content:"";flex:1;height:1px;background:#e2e9fa}
-@media(min-width:700px){.auth-split{grid-template-columns:1fr 1.25fr}.auth-story{display:grid;place-items:center}}
+@media(min-width:700px) and (hover:hover) and (pointer:fine){.auth-split{grid-template-columns:1fr 1.25fr}.auth-story{display:grid;place-items:center;padding:34px 54px 34px 30px}
+.auth-story::after{left:auto;right:-52px;top:-12%;bottom:-12%;width:84px;height:auto;border-radius:100% 0 0 100%/50% 0 0 50%}
+.auth-split.signup .auth-story{order:2;padding:34px 30px 34px 54px}.auth-split.signup .auth-form{order:1}
+.auth-split.signup .auth-story::after{right:auto;left:-52px;border-radius:0 100% 100% 0/0 50% 50% 0;transform:none}}
 #shareCanvas{width:100%;border-radius:20px;border:1px solid var(--line);display:block}
 .trust{display:grid;gap:10px}
 .trust div{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:18px;padding:15px}
@@ -202,7 +224,35 @@ input[type=range]{width:100%;accent-color:var(--ame400);height:44px}
 footer{padding:36px 4px 10px;color:var(--dim);font-size:13px;line-height:1.7;border-top:1px solid var(--line);margin-top:44px}
 @media(max-width:560px){.topbar{gap:8px;padding:10px 12px}.brand{font-size:20px}.brand svg{width:29px;height:29px}
 .badge{font-size:9px;padding:4px 8px;white-space:nowrap}.pill-bal{padding:7px 10px;font-size:13px}.pill-bal small{display:none}
-.avatar{width:38px;height:38px;flex:none}}
+.avatar{width:38px;height:38px;min-height:38px;flex:none}}
+/* Phone layout wins below 900px, and on touch phones even if desktop-site mode reports a wide viewport. Desktop mouse keeps sidebar. */
+@media(max-width:899px),(hover:none) and (pointer:coarse) and (max-width:1100px){
+ html,body{width:100%;max-width:100%;overflow-x:hidden}
+ .topbar{gap:8px;padding:9px 12px;min-height:57px}
+ .brand{font-size:20px;gap:8px}.brand svg{width:29px;height:29px}
+ .badge{font-size:9px;padding:4px 8px;white-space:nowrap}
+ .pill-bal{padding:7px 10px;font-size:13px;white-space:nowrap}.pill-bal small{display:none}
+ .avatar{width:38px;height:38px;min-height:38px;flex:none}
+ .layout{display:block;width:100%;max-width:none;margin:0}
+ .sidebar{display:none!important}
+ main{width:100%;max-width:none;margin:0!important;padding:0 14px 116px}
+ .bottomnav{display:flex!important}
+ .zoom-track{height:175svh}
+ .zoom-stage{top:57px;height:calc(100svh - 57px);min-height:540px;width:calc(100% + 28px);margin:0 -14px;border-radius:0 0 28px 28px}
+ .zoom-rings{width:min(92vw,430px)}
+ .hero-copy{width:100%;max-width:560px;padding:0 20px}
+ .hero-copy h2{font-size:clamp(52px,14vw,68px)}
+ .hero-copy p{font-size:15.5px;max-width:360px}
+ .hero-cta .btn{min-height:50px;padding:0 21px}
+ .hero-card{width:min(92vw,480px);bottom:6%}
+ .g2,.g3,.g4{grid-template-columns:1fr}
+ .trade-wrap{grid-template-columns:1fr}
+ .overlay{place-items:end center;padding:0}
+ .sheet{width:100%;max-height:94svh;border-radius:30px 30px 0 0;padding:18px}
+ .auth-split{grid-template-columns:1fr}
+ .auth-story{order:1;padding:26px 20px 50px}
+ .auth-form{order:2;padding:22px 20px 24px}
+}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important;scroll-behavior:auto!important}
  .zoom-track{height:auto}.zoom-stage{position:relative;height:auto;padding:70px 0 30px}.hero-card{position:relative;left:auto;bottom:auto;transform:none;opacity:1;margin:26px auto 0}
@@ -476,7 +526,7 @@ footer{padding:36px 4px 10px;color:var(--dim);font-size:13px;line-height:1.7;bor
     </div>
     <button class="g-btn" id="googleBtn">
      <svg width="21" height="21" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
-     Continue with Google
+     <span id="googleLabel">Continue with Google</span>
     </button>
     <p class="tiny" style="color:#8a97bb;text-align:center;margin-top:8px">Official Google sign-in in the real product. Demo never asks your Gmail password.</p>
     <div class="or">OR EMAIL CODE</div>
@@ -855,9 +905,12 @@ function renderProfile(){const u=state.user;
 const level=()=>Math.min(20,1+Math.floor(state.volume/10000));
 /* auth */
 $("#authOpen").onclick=()=>{$("#authOverlay").classList.add("on");
- requestAnimationFrame(()=>segMoveAuth());};
+ requestAnimationFrame(()=>segMoveAuth(document.querySelector("#authSeg button.on")));};
 const segMoveAuth=segInit("#authSeg",b=>{state.authMode=b.dataset.auth;
- $("#authAction").textContent=state.demoCode?"Verify code":"Send demo code";});
+ const split=document.querySelector(".auth-split"),signup=state.authMode==="signup";
+ split.classList.toggle("signup",signup);split.classList.remove("swap");void split.offsetWidth;split.classList.add("swap");
+ $("#googleLabel").textContent=signup?"Sign up with Google":"Continue with Google";
+ $("#authAction").textContent=state.demoCode?"Verify code":signup?"Send sign up code":"Send demo code";});
 $("#googleBtn").onclick=()=>toast("Demo: real product opens official Google sign-in. No Gmail password here.");
 $$("[data-wallet]").forEach(b=>b.onclick=()=>
  toast(b.dataset.wallet+": real product asks your wallet app to approve a plain login message."));
