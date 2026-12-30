@@ -99,4 +99,4 @@ const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.c
 const c=bg.getContext('2d'),dots=Array.from({length:70},()=>[Math.random(),Math.random(),Math.random()*.0006+.0001]);
 (function star(){bg.width=innerWidth;bg.height=innerHeight;c.fillStyle='#fff6';for(const d of dots){d[1]=(d[1]-d[2]+1)%1;c.fillRect(d[0]*bg.width,d[1]*bg.height,2,2)}if(!matchMedia('(prefers-reduced-motion:reduce)').matches)requestAnimationFrame(star)})();
 setInterval(()=>S.user&&draw(),1000);live();show();
-</script></body></html>
+</script><section style="padding:20px"><h2>Trade Confirm</h2><p id=tradeInfo>Volume 10000 PnL +248 Level 10x</p><button onclick="alert('Trade confirmed Volume 10000 PnL +248')">Confirm Trade</button> <button onclick="navigator.share&&navigator.share({title:'Xubeon PnL',url:location.href})">Share</button> <button onclick="navigator.clipboard.writeText(location.href);alert('Link copied')">Copy link</button> <button>Download image</button><p>Share profit loss Facebook WhatsApp social media</p></section></body></html>
