@@ -34,6 +34,23 @@
 .home-coin{position:absolute;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#0a1400;background:radial-gradient(circle at 35% 30%,#d4ff8a,#a6ff00 60%,#5da300);box-shadow:0 12px 28px rgba(166,255,0,.35);animation:coinFloat 3.6s ease-in-out infinite;pointer-events:none;z-index:1}
 @keyframes coinFloat{0%,100%{transform:translateY(0) rotateY(0)}50%{transform:translateY(-18px) rotateY(180deg)}}
 @media (prefers-reduced-motion:reduce){.home-coin{animation:none}}
+
+.bottomnav{justify-content:center;gap:6px;background:rgba(7,10,4,.88);border:1px solid rgba(166,255,0,.35);border-radius:999px;padding:8px}
+.bottomnav button{flex-direction:row;gap:7px;width:48px;height:48px;min-height:48px;padding:0;justify-content:center;border-radius:999px;background:rgba(166,255,0,.08);border:1px solid rgba(166,255,0,.25);color:#c4cdb4;overflow:hidden;transition:all .35s var(--ease)}
+.bottomnav button span{display:none;font-size:12px}
+.bottomnav button.on{width:auto;padding:0 16px;background:#a6ff00!important;color:#0a1400!important;transform:none;text-shadow:none;box-shadow:0 14px 34px rgba(166,255,0,.4)}
+.bottomnav button.on span{display:inline}
+
+.levelring-card{display:grid;place-items:center;padding:26px 18px;margin-top:14px}
+.levelring{position:relative;width:180px;height:180px}
+.levelring svg{transform:rotate(-90deg)}
+.levelring circle{fill:none;stroke-width:12}
+.levelring .track{stroke:rgba(166,255,0,.15)}
+.levelring .bar{stroke:#a6ff00;stroke-linecap:round;stroke-dasharray:502;animation:levelFill 3s ease-in-out infinite;filter:drop-shadow(0 0 10px rgba(166,255,0,.7))}
+@keyframes levelFill{0%{stroke-dashoffset:502}60%,100%{stroke-dashoffset:150}}
+.levelring .mid{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.levelring .mid b{font-size:34px;color:#a6ff00}
+@media (prefers-reduced-motion:reduce){.levelring .bar{animation:none;stroke-dashoffset:150}}
 </style>
 <style>
 :root{
@@ -855,6 +872,13 @@ input[type=range]{accent-color:var(--acc)}
    <p class="num" style="margin-top:6px"><b><span data-balance>10,000</span></b> <span class="mut small">test USDC</span></p>
   </div>
   <button class="btn btn-primary" id="authOpen">Sign in</button>
+ </div>
+ <div class="card levelring-card">
+  <div class="levelring" role="img" aria-label="Level 1 progress 70 percent">
+   <svg width="180" height="180"><circle class="track" cx="90" cy="90" r="80"/><circle class="bar" cx="90" cy="90" r="80"/></svg>
+   <div class="mid"><div>LEVEL<br><b>1</b><br>70%</div></div>
+  </div>
+  <p class="mut small" style="margin-top:14px">Practice progress to next level · demo</p>
  </div>
  <div class="grid g3" style="margin-top:14px">
   <div class="card stat"><span>Volume</span><b class="num" id="pfVolume">0</b></div>
