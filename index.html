@@ -72,6 +72,15 @@ main,header.topbar{position:relative;z-index:1}
 @keyframes holoTilt{0%,100%{transform:perspective(800px) rotateY(-4deg) rotateX(2deg)}50%{transform:perspective(800px) rotateY(4deg) rotateX(-2deg)}}
 @keyframes holoSweep{0%{transform:translateX(-130%)}60%,100%{transform:translateX(130%)}}
 @media (prefers-reduced-motion:reduce){.pos,.pos::after{animation:none}}
+
+.constel-card{position:relative;overflow:hidden;margin-top:14px;min-height:250px}
+.constel{position:absolute;inset:0;pointer-events:none}
+.cstar{position:absolute;border-radius:50%;background:#fff;box-shadow:0 0 14px #a6ff00;animation:twinkle 2s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.25)}}
+.constel svg{position:absolute;inset:0;width:100%;height:100%}
+.constel path{fill:none;stroke:rgba(166,255,0,.8);stroke-width:2.5;stroke-dasharray:900;animation:constelDraw 4s ease-in-out infinite}
+@keyframes constelDraw{0%{stroke-dashoffset:900}55%{stroke-dashoffset:0}100%{stroke-dashoffset:-900}}
+@media (prefers-reduced-motion:reduce){.cstar,.constel path{animation:none}}
 </style>
 <style>
 :root{
@@ -822,6 +831,14 @@ input[type=range]{accent-color:var(--acc)}
   <div class="card stat"><span>Balance</span><b class="num"><span data-balance>10,000</span></b><p class="tiny">test USDC</p></div>
   <div class="card stat"><span>Equity</span><b class="num" id="pfEquity">10,000</b><p class="tiny">balance + open PnL</p></div>
   <div class="card stat"><span>Win rate</span><b class="num" id="pfWin">—</b><p class="tiny" id="pfTrades">0 closed trades</p></div>
+ </div>
+ <div class="card constel-card">
+  <div class="constel" id="constel" aria-hidden="true">
+   <svg viewBox="0 0 350 250" preserveAspectRatio="none"><path d="M28 198 L86 152 L128 176 L178 104 L226 128 L276 58 L326 30"/></svg>
+  </div>
+  <p class="eyebrow" style="position:relative;z-index:2">Constellation equity</p>
+  <p class="num" style="position:relative;z-index:2;font-size:36px;font-weight:900;color:#a6ff00;margin-top:8px"><span data-balance>10,000</span></p>
+  <p class="tiny" style="position:relative;z-index:2">test USDC · demo series</p>
  </div>
  <div class="board" style="margin-top:14px">
   <article class="card pane s7" data-pane="pnl"><p class="pane-label">Profit and loss</p><h3>Equity motion</h3>
@@ -1813,6 +1830,17 @@ function sync(){var v=+lev.value;fill.style.width=v+"%";
 var t=v<=20?"LOW RISK":v<=50?"MEDIUM RISK":v<=80?"HIGH RISK":"EXTREME RISK";
 risk.textContent=t;risk.style.color=v<=20?"#a6ff00":v<=50?"#ffd23f":"#ff465a";}
 lev.addEventListener("input",sync);sync();})();
+</script>
+
+<script>
+(function(){var c=document.getElementById("constel");if(!c)return;
+var pts=[[8,79],[25,61],[37,70],[51,42],[65,51],[79,23],[93,12]];
+pts.forEach(function(p,i){var s=document.createElement("div");s.className="cstar";
+var size=7+(i%3)*3;s.style.width=size+"px";s.style.height=size+"px";
+s.style.left=p[0]+"%";s.style.top=p[1]+"%";s.style.animationDelay=(i*0.3)+"s";c.appendChild(s);});
+for(var j=0;j<26;j++){var t=document.createElement("div");t.className="cstar";
+t.style.width="3px";t.style.height="3px";t.style.left=((j*41)%94+2)+"%";t.style.top=((j*57)%88+5)+"%";
+t.style.animationDelay=(j*0.17)+"s";c.appendChild(t);}})();
 </script>
 </body>
 </html>
