@@ -1,0 +1,14 @@
+{
+  "network": "Base Sepolia",
+  "chainId": 84532,
+  "chainIdHex": "0x14a34",
+  "rpcUrl": "https://sepolia.base.org",
+  "explorerUrl": "https://sepolia.basescan.org",
+  "nativeCurrency": { "name": "Sepolia Ether", "symbol": "ETH", "decimals": 18 },
+  "contractAddress": null,
+  "contractNote": "Set after testnet deployment approval. Null means on-chain faucet claim stays disabled in the UI.",
+  "sources": [
+    "Base docs network information (chainId 84532, RPC https://sepolia.base.org)",
+    "Verified live 2026-12-31: eth_chainId returned 0x14a34 from https://sepolia.base.org"
+  ]
+}
