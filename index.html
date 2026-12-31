@@ -62,6 +62,10 @@ main,header.topbar{position:relative;z-index:1}
 @keyframes faucetWave{0%,100%{transform:translateX(-4%) rotate(-2deg)}50%{transform:translateX(4%) rotate(2deg)}}
 .faucet-tank b{position:relative;z-index:2;font-size:30px;color:#0a1400;line-height:120px}
 @media (prefers-reduced-motion:reduce){.faucet-liquid{animation:none}}
+
+.lev-meter{height:20px;border-radius:999px;background:rgba(255,255,255,.1);margin-top:12px;overflow:hidden}
+.lev-fill{height:100%;width:10%;border-radius:999px;background:linear-gradient(90deg,#5da300,#a6ff00,#ffd23f,#ff465a);background-size:320px 100%;transition:width .35s var(--ease)}
+.lev-risk{font-size:12px;font-weight:800;letter-spacing:.14em;margin-top:8px;color:#a6ff00}
 </style>
 <style>
 :root{
@@ -784,7 +788,9 @@ input[type=range]{accent-color:var(--acc)}
     <input id="amount" type="number" min="10" step="10" value="500" inputmode="decimal"></div>
    <div class="chips" style="margin:10px 0 4px" id="amountChips"></div>
    <div class="field" style="margin-top:8px"><label for="lev">Leverage · <span id="levVal" class="num">10x</span></label>
-    <input id="lev" type="range" min="1" max="100" value="10"></div>
+    <input id="lev" type="range" min="1" max="100" value="10">
+    <div class="lev-meter" aria-hidden="true"><div class="lev-fill" id="levFill"></div></div>
+    <div class="lev-risk" id="levRisk">LOW RISK</div></div>
    <div class="kv"><span>Position size</span><b class="num" id="kvSize">—</b></div>
    <div class="kv"><span>Entry price</span><b class="num" id="kvEntry">—</b></div>
    <div class="kv"><span>Est. liquidation</span><b class="num" id="kvLiq">—</b></div>
@@ -1793,6 +1799,14 @@ if(!reduce&&matchMedia("(hover:hover) and (pointer:fine)").matches&&terminal){
     }
   });
 })();
+</script>
+
+<script>
+(function(){var lev=document.getElementById("lev"),fill=document.getElementById("levFill"),risk=document.getElementById("levRisk");
+function sync(){var v=+lev.value;fill.style.width=v+"%";
+var t=v<=20?"LOW RISK":v<=50?"MEDIUM RISK":v<=80?"HIGH RISK":"EXTREME RISK";
+risk.textContent=t;risk.style.color=v<=20?"#a6ff00":v<=50?"#ffd23f":"#ff465a";}
+lev.addEventListener("input",sync);sync();})();
 </script>
 </body>
 </html>
