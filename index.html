@@ -12,19 +12,28 @@
 @keyframes enterRing{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.14,1.4);opacity:0}}
 @media (prefers-reduced-motion:reduce){#enterBtn::before{animation:none}}
 
-#intro{overflow:hidden}
-.intro-vs{position:absolute!important;inset:0;z-index:0;display:flex;pointer-events:none}
-.intro-vs .side{flex:1;display:grid;place-items:center;text-align:center;font-weight:900}
-.intro-vs .bull{background:linear-gradient(160deg,rgba(166,255,0,.22),transparent 70%)}
-.intro-vs .bear{background:linear-gradient(200deg,rgba(255,70,90,.22),transparent 70%)}
-.intro-vs .big{font-size:52px;line-height:1}
-.intro-vs .bull .big{color:#a6ff00;animation:bullCharge 1.6s ease-in-out infinite}
-.intro-vs .bear .big{color:#ff465a;animation:bearCharge 1.6s ease-in-out infinite}
-.intro-vs .tag{letter-spacing:.3em;font-size:12px;margin-top:8px}
-@keyframes bullCharge{0%,100%{transform:translateX(-8px) rotate(-4deg)}50%{transform:translateX(10px) rotate(3deg)}}
-@keyframes bearCharge{0%,100%{transform:translateX(8px) rotate(4deg)}50%{transform:translateX(-10px) rotate(-3deg)}}
+
+#intro{overflow:hidden;background:linear-gradient(105deg,rgba(93,163,0,.38) 0%,#050705 42%,#050705 58%,rgba(255,70,90,.30) 100%)}
+.intro-vs{position:absolute!important;inset:0;z-index:0;pointer-events:none}
+.intro-vs .side{position:absolute;top:0;bottom:0;width:50%;display:grid;place-items:start center;text-align:center;padding-top:64px}
+.intro-vs .bull{left:0}
+.intro-vs .bear{right:0}
+.intro-vs .big{font-size:92px;line-height:1;opacity:.20;filter:blur(.4px)}
+.intro-vs .bull .big{color:#a6ff00;animation:bullCharge 2.2s ease-in-out infinite}
+.intro-vs .bear .big{color:#ff465a;animation:bearCharge 2.2s ease-in-out infinite}
+.intro-vs .tag{letter-spacing:.42em;font-size:13px;font-weight:900;margin-top:6px;opacity:.95}
+.intro-candles{position:absolute!important;left:0;right:0;bottom:0;height:120px;z-index:0;display:flex;align-items:flex-end;gap:10px;padding:0 18px;opacity:.35;pointer-events:none;mask-image:linear-gradient(180deg,transparent,#000 55%)}
+.intro-candles i{flex:1;border-radius:4px 4px 0 0;animation:candleWiggle 2s ease-in-out infinite;transform-origin:bottom}
+@keyframes candleWiggle{0%,100%{transform:scaleY(.8)}50%{transform:scaleY(1)}}
+@keyframes bullCharge{0%,100%{transform:translate(-10px,6px) rotate(-5deg)}50%{transform:translate(12px,-8px) rotate(3deg)}}
+@keyframes bearCharge{0%,100%{transform:translate(10px,-6px) rotate(5deg)}50%{transform:translate(-12px,8px) rotate(-3deg)}}
 #intro>div{position:relative;z-index:2}
-@media (prefers-reduced-motion:reduce){.intro-vs .big{animation:none}}
+@media (prefers-reduced-motion:reduce){.intro-vs .big,.intro-candles i{animation:none}}
+
+.tf-hero{position:relative;overflow:hidden}
+.home-coin{position:absolute;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#0a1400;background:radial-gradient(circle at 35% 30%,#d4ff8a,#a6ff00 60%,#5da300);box-shadow:0 12px 28px rgba(166,255,0,.35);animation:coinFloat 3.6s ease-in-out infinite;pointer-events:none;z-index:1}
+@keyframes coinFloat{0%,100%{transform:translateY(0) rotateY(0)}50%{transform:translateY(-18px) rotateY(180deg)}}
+@media (prefers-reduced-motion:reduce){.home-coin{animation:none}}
 </style>
 <style>
 :root{
@@ -519,6 +528,9 @@ input[type=range]{accent-color:var(--acc)}
   <div class="side bull"><div><div class="big">▲</div><div class="tag" style="color:#a6ff00">BULL</div></div></div>
   <div class="side bear"><div><div class="big">▼</div><div class="tag" style="color:#ff465a">BEAR</div></div></div>
  </div>
+ <div class="intro-candles" aria-hidden="true">
+  <i style="height:34%;background:#a6ff00"></i><i style="height:52%;background:#ff465a;animation-delay:.15s"></i><i style="height:44%;background:#a6ff00;animation-delay:.3s"></i><i style="height:66%;background:#a6ff00;animation-delay:.45s"></i><i style="height:56%;background:#ff465a;animation-delay:.6s"></i><i style="height:82%;background:#a6ff00;animation-delay:.75s"></i><i style="height:70%;background:#ff465a;animation-delay:.9s"></i><i style="height:96%;background:#a6ff00;animation-delay:1.05s"></i>
+ </div>
  <div>
   <div class="logo-mark" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#xubeon-mark"/></svg></div>
   <p class="eyebrow">Welcome to</p>
@@ -544,6 +556,9 @@ input[type=range]{accent-color:var(--acc)}
 <section class="view on" data-view="overview">
 
  <div class="tf-hero" id="tfHero">
+  <div class="home-coin" aria-hidden="true" style="right:18px;top:64px;width:42px;height:42px">₿</div>
+  <div class="home-coin" aria-hidden="true" style="right:26px;top:196px;width:36px;height:36px;animation-delay:.8s">Ξ</div>
+  <div class="home-coin" aria-hidden="true" style="right:20px;bottom:118px;width:40px;height:40px;animation-delay:1.5s">$</div>
   <div class="tf-grid">
    <div class="tf-copy">
     <span class="tf-badge tf-rise"><i></i>Testnet demo · test funds only</span>
