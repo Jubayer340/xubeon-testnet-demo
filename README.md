@@ -1,28 +1,24 @@
 # Xubeon Testnet Demo
 
-**Trade the next eon, risk free.**
+Existing testnet trading demo, continued 2026-12-31. Test funds only, no real money.
 
-A live client demo of the Xubeon testnet trading platform. All funds are test funds with no real value.
+## What is here
+- `index.html` — single-file frontend (intro, overview, trade, portfolio, faucet, referral, profile)
+- `contracts/XubeonTestUSDC.sol` — testnet-only practice token with 10,000 tUSDC faucet, 24h cooldown, owner pause. Not audited.
+- `config/testnet.json` — Base Sepolia config (chainId 84532). `contractAddress` stays null until deployment approval.
+- `scripts/deploy.mjs` — deployment script, refuses non-testnet networks.
+- `test/XubeonTestUSDC.test.mjs` — contract tests.
 
-## Live demo
+## Wallet integration
+Profile page: Connect wallet switches/adds Base Sepolia, reads test ETH balance, and can sign a plain login message. No token approvals, no transactions from the UI. On-chain faucet claim activates after the contract address is set in config.
 
-👉 https://jubayer340.github.io/xubeon-testnet-demo/
+## Commands
+- `npm install`
+- `npm run compile`
+- `npm test`
+- `npm run lint`
+- `npm run deploy:local` — local Hardhat deployment simulation
+- `npm run deploy:base-sepolia` — only after explicit approval, with your own funded testnet deployer key in env
 
-## In this demo
-
-- **Overview** — test USDC balance, 24h PnL, and total volume
-- **Trade** — BTC, ETH, SOL, and BNB demo trading with Buy / Sell
-- **Faucet** — claim 10,000 test USDC every 24 hours
-- **Referral** — share your link and track referral volume and commission
-- **Wallet Safety** — testnets only (Sepolia, Base Sepolia, BNB Testnet, Solana Devnet); never share a seed phrase
-- **Profile** — profit, referral volume, and commission at a glance
-
-## Coming soon
-
-- ✨ Live charts and richer market data
-- 🚀 More testnet networks and trading pairs
-- 🏆 Leaderboards, rewards, and referral tiers
-- 📱 Mobile-friendly experience and notifications
-- 🔐 Expanded wallet support with stronger safety guidance
-
-> Demo only — testnet funds have no real value. Never enter a real seed phrase.
+## Safety
+Testnet only. Never share a seed phrase or private key. Tests are not a security audit.
